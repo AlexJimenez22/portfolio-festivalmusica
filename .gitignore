@@ -1,0 +1,44 @@
+# Node.js
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# macOS
+.DS_Store
+
+# Logs
+*.log
+
+# Environment variables
+.env
+
+# IDEs
+.vscode/
+.idea/
+*.sublime-workspace
+*.sublime-project
+
+# Build output
+dist/
+build/
+out/
+
+# Dependency directories
+bower_components/
+
+# PHP
+vendor/
+*.lock
+
+# Composer
+composer.lock
+
+# MySQL dumps
+*.sql
+
+# Others
+*.bak
+*.tmp
+*.swp
+*.swo

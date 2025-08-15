@@ -1,0 +1,42 @@
+// Impoetar variables
+@use 'variables' as v;
+
+// Mixins
+
+@mixin telefono{ // Creamos el mixin telefono
+    @media (min-width: v.$telefono){ // Le damos como contendio un meai query
+        @content; // Aqui recibira la clase y el contendio css inyectado desde el scss
+    }
+}
+@mixin tablet{
+    @media ( min-width: v.$tablet){
+        @content;
+    }
+}
+@mixin desktop{
+    @media ( min-width: v.$desktop){
+        @content;
+    }
+}
+@mixin desktopXL{
+    @media ( min-width: v.$desktopXL){
+        @content;
+    }
+}
+
+@mixin contenedor{
+    width: 95%;
+    max-width: 120rem;
+    margin: 0 auto;
+}
+
+@mixin grid($columnas: 1, $gap: 5rem ){
+    display: grid;
+    grid-template-columns: repeat($columnas, 1fr);
+    gap: $gap;
+}
+@mixin resetear-lista{
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}

@@ -1,0 +1,58 @@
+@use 'base/variables' as v;
+@use 'base/mixins' as m;
+
+//Notas Importantes:
+// darken agrega un tono obscuro y dentro lleva como parametro el color y el porcentaje de negro
+//  deg es la cantidad de inclinacion
+//inset sustituye de manera simplificada las coordenadas top, right, left, buttom
+// En todo contenedor padre siempre debe de haber un position relative cuando el hijo tiene un absolute
+//  rgba( v.$morado, 60%), inicia el color del degradado
+// rgba( darken(v.$morado, 20%), 90% ) es donde termina el color del degradado
+.video{
+    position: relative; // Hace que tome como referencia este contenedor padre 
+    min-height: 50rem; // Define una minima de 500 pixeles
+    max-height: 70rem; // Define una altura maxima de 700 pixeles
+    overflow: hidden; // Oculta el exceso del video que se sale del contenedor
+    .overlay{
+        position: absolute; // Activa coordenadas para distribuir elementos
+        inset: 0; // Acabar todas las pisiiones, right, top, buttom, left
+        background: linear-gradient( 
+            270deg,
+            rgba( v.$morado, 60%), 
+            rgba( darken(v.$morado, 20%), 90% )
+
+        );
+
+        display: flex;
+        align-items: center;
+    }
+    video{
+        display: block; // Quita la franja que habia en la parte inferior
+        width: auto; // Para dispositivos mas pequeños
+        @include m.desktop{
+            width: 100%;
+        }
+    }
+}
+
+.contenido-video{
+
+    z-index: 10; // Acomoda las capas de los elementos, se pueden mover atras o adelante
+
+    h2{
+        color: v.$blanco;
+        font-size: 7rem;
+        margin: 0;
+    }
+    p{
+        // Si se usa solo inline no se puede usar margin y paddging
+        display: inline-block; // Hace que solo abarque el ancho del contenido del texto
+        color: v.$blanco;
+        font-size: 2.4rem;
+        font-weight: 700;
+        background-color: v.$rosa;
+        padding: 1rem 2rem;
+        margin: 0;
+    }
+
+}
